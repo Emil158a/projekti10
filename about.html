@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About — Idea for Today</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html" data-i18n="brand">Idea for Today</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="activities.html" data-i18n="nav.pick">Pick ideas</a></li>
+      <li><a href="about.html" aria-current="page" data-i18n="nav.about">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme" data-i18n="theme">Theme</button>
+    <button class="btn tiny" id="langToggle" aria-label="Change language" data-i18n="language">Language</button>
+  </nav>
+</header>
+
+<main class="container">
+  <h1 data-i18n="about.title">About</h1>
+
+  <p data-i18n="about.uni"><strong>University project for the “Front End” course, created by a 3rd year Digital Business student: Emil Tokranov.</strong></p>
+
+  <p data-i18n="about.desc">This website suggests things to do using the public Bored API. It’s built with three HTML pages and shared CSS/JS. If the API fails, you still get a local idea!</p>
+
+  <p data-i18n="about.cta">Open the page, click on a “Get an idea” button, and find your new way of being productive today. 😌</p>
+
+  <h2 data-i18n="about.featuresTitle">Features</h2>
+  <ul id="featuresList">
+    <li data-i18n="about.f1">Light blue theme + theme toggle</li>
+    <li data-i18n="about.f2">Multiple ideas at once (Activities page)</li>
+    <li data-i18n="about.f3">Favorites saved locally + export as TXT</li>
+    <li data-i18n="about.f4">Keyword search + extra local “quick” category</li>
+    <li data-i18n="about.f5">Stats: ideas today + favorites count</li>
+    <li data-i18n="about.f6">W3C-friendly markup and styles</li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>© 2025. Emil Tokranov. Seinäjoki University of Applied Sciences</p>
+  </div>
+</footer>
+</body>
+</html>

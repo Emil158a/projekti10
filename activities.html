@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pick ideas — Idea for Today</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick multiple ideas with simple filters: city, who it's for, keyword, time and budget. Premium mode for couples.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html" data-i18n="brand">Idea for Today</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="activities.html" aria-current="page" data-i18n="nav.pick">Pick ideas</a></li>
+      <li><a href="about.html" data-i18n="nav.about">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme" data-i18n="theme">Theme</button>
+    <button class="btn tiny" id="langToggle" aria-label="Change language" data-i18n="language">Language</button>
+  </nav>
+</header>
+
+<main class="container">
+  <h1 data-i18n="pickSimple.title">Find ideas fast</h1>
+
+  <div class="card" id="onboard">
+    <p data-i18n="pickSimple.explain1"><strong>How to use:</strong> Choose a category or city, pick who it’s for, type a keyword if you want (e.g. “music”), then press Find.</p>
+    <p data-i18n="pickSimple.explain2">If the API is slow or too strict, we’ll add quick or city ideas so you always get results.</p>
+  </div>
+
+  <form id="filters" class="card form-grid" aria-describedby="filterHelp">
+    <p id="filterHelp" class="muted" data-i18n="pickSimple.help">You only need one or two fields — the rest is optional.</p>
+
+    <label for="type" data-i18n="pickSimple.category">Category</label>
+    <select id="type" name="type">
+      <option value="" data-i18n="pick.any">(any)</option>
+      <option value="education" data-i18n="labels.category.education">Learning</option>
+      <option value="recreational" data-i18n="labels.category.recreational">Fun</option>
+      <option value="social" data-i18n="labels.category.social">Social</option>
+      <option value="diy" data-i18n="labels.category.diy">DIY</option>
+      <option value="charity" data-i18n="labels.category.charity">Charity</option>
+      <option value="cooking" data-i18n="labels.category.cooking">Cooking</option>
+      <option value="relaxation" data-i18n="labels.category.relaxation">Relaxation</option>
+      <option value="music" data-i18n="labels.category.music">Music</option>
+      <option value="busywork" data-i18n="labels.category.busywork">Busywork</option>
+      <option value="quick" data-i18n="labels.category.quick">Quick</option>
+    </select>
+
+    <label for="city" data-i18n="pickCity.city">City (Finland)</label>
+    <select id="city" name="city">
+      <option value="" data-i18n="pick.any">(any)</option>
+      <option>Helsinki</option><option>Espoo</option><option>Tampere</option><option>Turku</option>
+      <option>Oulu</option><option>Jyväskylä</option><option>Kuopio</option><option>Lahti</option>
+      <option>Pori</option><option>Seinäjoki</option>
+    </select>
+
+    <fieldset style="border:1px solid var(--line);padding:.8rem;border-radius:12px">
+      <legend data-i18n="pickSimple.who">Who is this for?</legend>
+      <label><input type="radio" name="who" value="1" checked> <span data-i18n="labels.participants.one">For one</span></label><br>
+      <label><input type="radio" name="who" value="2"> <span data-i18n="labels.participants.two">For two</span></label><br>
+      <label><input type="radio" name="who" value="group"> <span data-i18n="labels.participants.group">For group</span></label>
+    </fieldset>
+
+    <label for="keyword" data-i18n="pick.keyword">Keyword</label>
+    <input id="keyword" type="text" placeholder="e.g. music, cook, walk">
+
+    <label for="time" data-i18n="pickTime.time">Time available (min)</label>
+    <input id="time" type="number" min="5" max="240" step="5" value="30">
+
+    <label for="eur" data-i18n="pickBudget.budget">Budget (€)</label>
+    <input id="eur" type="range" min="0" max="100" step="5" value="20">
+    <output for="eur" id="eurOut">20€</output>
+
+    <label for="count" data-i18n="pick.howMany">How many?</label>
+    <input id="count" type="number" min="1" max="12" value="6">
+
+    <details>
+      <summary data-i18n="pickSimple.advanced">Advanced filters (optional)</summary>
+      <div class="form-grid" style="margin-top:.8rem">
+        <label for="maxprice" data-i18n="pick.budgetMax">Budget (API scale, max)</label>
+        <input id="maxprice" type="range" min="0" max="1" step="0.1" value="0.7">
+        <output for="maxprice" id="maxpriceOut">0.7</output>
+      </div>
+    </details>
+
+    <fieldset style="border:1px dashed var(--line);padding:.8rem;border-radius:12px">
+      <legend>Premium (couples)</legend>
+      <div id="premiumLock" class="muted"></div>
+      <div id="premiumFields" style="display:none">
+        <label for="relStage">Relationship stage</label>
+        <select id="relStage">
+          <option value="" selected>(any)</option>
+          <option value="new">Getting to know</option>
+          <option value="growing">Early relationship</option>
+          <option value="long">Long-term</option>
+        </select>
+
+        <label for="dateKind">Date type</label>
+        <select id="dateKind">
+          <option value="" selected>(any)</option>
+          <option value="convo">Deep conversation</option>
+          <option value="play">Playful / games</option>
+          <option value="outdoor">Outdoor</option>
+          <option value="cozy">Cozy home</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button class="btn primary" id="searchBtn" type="submit" data-i18n="pickSimple.findBtn">Find</button>
+      <button class="btn" id="clearBtn" type="button" data-i18n="pick.clearBtn">Clear</button>
+    </div>
+  </form>
+
+  <section aria-live="polite" id="results" class="results-grid"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>© 2025. Emil Tokranov. Seinäjoki University of Applied Sciences</p>
+  </div>
+</footer>
+</body>
+</html>
